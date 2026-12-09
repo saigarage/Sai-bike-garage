@@ -1,129 +1,103 @@
-<div class="service">
-            <h3>Brake Repair</h3>
-            <p>
-                Brake inspection, adjustment
-                and maintenance.
-            </p>
-        </div>
-
-        <div class="service">
-            <h3>Scooter Repair</h3>
-            <p>
-                Scooter inspection and
-                general repair services.
-            </p>
-        </div>
-
-        <div class="service">
-            <h3>Bike Servicing</h3>
-            <p>
-                Regular bike maintenance and
-                servicing solutions.
-            </p>
-        </div>
-
-        <div class="service">
-            <h3>Battery Problems</h3>
-            <p>
-                Battery inspection and
-                starting problem diagnosis.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<section>
-    <h2>Why Choose Sai Garage?</h2>
-
-    <ul>
-        <li>Doorstep bike service enquiries</li>
-        <li>Bike and scooter repair solutions</li>
-        <li>Convenient phone booking</li>
-        <li>Mechanical inspection</li>
-        <li>Customer-focused service</li>
-    </ul>
-</section>
-
-<section class="area">
-
-    <h2>Service Area – Tilak Nagar Delhi</h2>
-
-    <p><strong>Area:</strong> Tilak Nagar</p>
-
-    <p><strong>City:</strong> New Delhi</p>
-
-    <p><strong>State:</strong> Delhi, India</p>
-
-    <p><strong>PIN Code:</strong> 110018</p>
-
-    <p><strong>Business:</strong> Sai Garage</p>
-
-    <p><strong>Contact:</strong> 9643473659</p>
-
-</section>
-
-<section>
-    <h2>Contact Sai Garage for Doorstep Bike Repair</h2>
-
-    <p>
-        Need a bike mechanic in Tilak Nagar?
-        Call Sai Garage to enquire about
-        doorstep repair and service availability.
-    </p>
-
-    <a class="btn" href="tel:9643473659">
-        Call 9643473659
-    </a>
-</section>
-
-<section>
-    <h2>Frequently Asked Questions</h2>
-
-    <h3>1. Do you provide doorstep bike repair in Tilak Nagar?</h3>
-    <p>
-        Contact Sai Garage to confirm doorstep
-        service availability in Tilak Nagar.
-    </p>
-
-    <h3>2. What is the PIN code of Tilak Nagar?</h3>
-    <p>
-        The PIN code provided for this service
-        area is 110018.
-    </p>
-
-    <h3>3. How can I contact Sai Garage?</h3>
-    <p>
-        Call 9643473659 for service enquiries.
-    </p>
-</section>
-
-<section>
-    <h2>Other Bike Repair Pages</h2>
-
-    <p>
-        <a href="bike-repair-delhi.html">
-            Bike Repair Service in Delhi
-        </a>
-    </p>
-
-    <p>
-        <a href="bike-mechanic-delhi.html">
-            Bike Mechanic in Delhi
-        </a>
-    </p>
-
-</section>
-
+<div class="form-group">
+<label for="service">Required Service *</label>
+<select id="service" required>
+<option value="">Select Service</option>
+<option>General Bike Service - ₹450 Package</option>
+<option>Engine Repair</option>
+<option>Brake Repair</option>
+<option>Clutch Repair</option>
+<option>Suspension Repair</option>
+<option>Electrical and Battery Repair</option>
+<option>Accident and Smash Repair</option>
+<option>Tyre and Chain Service</option>
+<option>Scooter Service</option>
+<option>Car Repair</option>
+<option>Other Repair</option>
+</select>
 </div>
 
+<div class="form-group">
+<label for="problem">Vehicle Problem Details</label>
+<textarea id="problem" placeholder="Describe the problem"></textarea>
+</div>
+
+<div class="form-group">
+<label for="pickup">Pickup / Doorstep Service</label>
+<select id="pickup">
+<option>Yes, I need pickup / doorstep assistance</option>
+<option>No, I will bring my vehicle</option>
+<option>Please contact me with details</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="address">Complete Address *</label>
+<textarea id="address" required placeholder="Enter your address in Tilak Nagar"></textarea>
+</div>
+
+<div class="form-group">
+<label for="date">Preferred Service Date</label>
+<input id="date" type="date">
+</div>
+
+<button type="submit">Submit Enquiry on WhatsApp</button>
+</form>
+</section>
+
+<section id="contact">
+<h2>Contact Sai Garage</h2>
+<p>For bike, scooter and car repair enquiries in Tilak Nagar</p>
+<p><strong>Phone:</strong> 9643473659</p>
+<a class="call-btn" href="tel:+919643473659">Call Now</a>
+<a class="whatsapp-btn" href="https://wa.me/919643473659">WhatsApp Now</a>
+</section>
+
 <footer>
-    <h3>Sai Garage</h3>
-    <p>Doorstep Bike Repair Service in Delhi</p>
-    <p>Tilak Nagar - 110018</p>
-    <p>Contact: 9643473659</p>
-    <p>© 2026 Sai Garage. All Rights Reserved.</p>
+<p>© 2026 Sai Garage. All Rights Reserved.</p>
+<p>Bike Repair & Service Enquiries in Tilak Nagar</p>
 </footer>
+
+<a class="floating-whatsapp" href="https://wa.me/919643473659">WhatsApp</a>
+
+<script>
+document.getElementById("repairEnquiry").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    alert("Please enter a valid 10 digit mobile number.");
+    return;
+  }
+
+  const details = {
+    vehicle: document.getElementById("vehicle").value,
+    model: document.getElementById("model").value.trim() || "Not specified",
+    service: document.getElementById("service").value,
+    problem: document.getElementById("problem").value.trim() || "Not specified",
+    pickup: document.getElementById("pickup").value,
+    address: document.getElementById("address").value.trim(),
+    date: document.getElementById("date").value || "Not specified"
+  };
+
+  const message =
+    "NEW CUSTOMER ENQUIRY - SAI GARAGE\n\n" +
+    "Location: Tilak Nagar\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + mobile + "\n" +
+    "Vehicle: " + details.vehicle + "\n" +
+    "Model: " + details.model + "\n" +
+    "Service: " + details.service + "\n" +
+    "Problem: " + details.problem + "\n" +
+    "Pickup/Doorstep: " + details.pickup + "\n" +
+    "Address: " + details.address + "\n" +
+    "Preferred Date: " + details.date;
+
+  const url = "https://wa.me/919643473659?text=" + encodeURIComponent(message);
+  window.location.href = url;
+});
+</script>
 
 </body>
 </html>
