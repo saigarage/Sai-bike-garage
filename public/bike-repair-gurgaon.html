@@ -1,0 +1,106 @@
+<div class="form-group">
+<label for="service">Required Service *</label>
+<select id="service" required>
+<option value="">Select Service</option>
+<option>General Bike Service - ₹450 Package</option>
+<option>Engine Repair</option>
+<option>Brake Repair</option>
+<option>Clutch Repair</option>
+<option>Suspension Repair</option>
+<option>Electrical and Battery Repair</option>
+<option>Accident and Smash Repair</option>
+<option>Tyre and Chain Service</option>
+<option>Scooter Service</option>
+<option>Car Repair</option>
+<option>Other Repair</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="problem">Vehicle Problem Details</label>
+<textarea id="problem" placeholder="Describe the problem"></textarea>
+</div>
+
+<div class="form-group">
+<label for="pickup">Pickup / Doorstep Service</label>
+<select id="pickup">
+<option>Yes, I need pickup / doorstep assistance</option>
+<option>No, I will bring my vehicle</option>
+<option>Please contact me with details</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="address">Complete Address *</label>
+<textarea id="address" required placeholder="Enter your address in Guraon"></textarea>
+</div>
+
+<div class="form-group">
+<label for="date">Preferred Service Date</label>
+<input id="date" type="date">
+</div>
+
+<button type="submit">Submit Enquiry on WhatsApp</button>
+
+</form>
+</section>
+
+<section id="contact">
+<h2>Contact Sai Garage</h2>
+<p>For bike, scooter and car repair enquiries in Guraon</p>
+<p><strong>Phone:</strong> 9643473659</p>
+
+<a class="call-btn" href="tel:+919643473659">Call Now</a>
+<a class="whatsapp-btn" href="https://wa.me/919643473659">WhatsApp Now</a>
+</section>
+
+<footer>
+<p>© 2026 Sai Garage. All Rights Reserved.</p>
+<p>Bike Repair & Service Enquiries in Guraon</p>
+</footer>
+
+<a class="floating-whatsapp" href="https://wa.me/919643473659">WhatsApp</a>
+
+<script>
+document.getElementById("repairEnquiry").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    alert("Please enter a valid 10 digit mobile number.");
+    return;
+  }
+
+  const details = {
+    vehicle: document.getElementById("vehicle").value,
+    model: document.getElementById("model").value.trim() || "Not specified",
+    service: document.getElementById("service").value,
+    problem: document.getElementById("problem").value.trim() || "Not specified",
+    pickup: document.getElementById("pickup").value,
+    address: document.getElementById("address").value.trim(),
+    date: document.getElementById("date").value || "Not specified"
+  };
+
+  const message =
+    "NEW CUSTOMER ENQUIRY - SAI GARAGE\n\n" +
+    "Location:Guraon\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + mobile + "\n" +
+    "Vehicle: " + details.vehicle + "\n" +
+    "Model: " + details.model + "\n" +
+    "Service: " + details.service + "\n" +
+    "Problem: " + details.problem + "\n" +
+    "Pickup/Doorstep: " + details.pickup + "\n" +
+    "Address: " + details.address + "\n" +
+    "Preferred Date: " + details.date;
+
+  const url = "https://wa.me/919643473659?text=" + encodeURIComponent(message);
+
+  window.location.href = url;
+});
+</script>
+
+</body>
+</html>
