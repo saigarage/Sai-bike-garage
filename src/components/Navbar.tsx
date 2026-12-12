@@ -21,7 +21,7 @@ declare global {
 const handleCallClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
   e.preventDefault();
 
-  const phoneUrl = 'tel:+917850986841';
+  const phoneUrl = 'tel:+919643473659';
 
   if (typeof window.gtag_report_conversion === 'function') {
     window.gtag_report_conversion(phoneUrl);
@@ -61,7 +61,7 @@ const Navbar = () => {
 
         {/* Desktop Call Now */}
         <a
-          href="tel:+917850986841"
+          href="tel:+919643473659"
           onClick={handleCallClick}
           className="hidden md:inline-flex items-center gap-2 bg-[#E51B12] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-[#c4150d] transition-colors"
         >
@@ -95,7 +95,7 @@ const Navbar = () => {
 
           {/* Mobile Call Now */}
           <a
-            href="tel:+917850986841"
+            href="tel:+919643473659"
             onClick={handleCallClick}
             className="mt-2 inline-flex items-center gap-2 bg-[#E51B12] text-white text-sm font-semibold px-4 py-2 rounded-lg w-full justify-center"
           >
