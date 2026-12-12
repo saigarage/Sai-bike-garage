@@ -15,19 +15,22 @@ const navLinks = [
 declare global {
   interface Window {
     gtag_report_conversion?: (url: string) => boolean;
+    dataLayer?: Array<Record<string, unknown>>;
   }
 }
 
 const handleCallClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
   e.preventDefault();
-
   const phoneUrl = 'tel:+919643473659';
 
-  if (typeof window.gtag_report_conversion === 'function') {
-    window.gtag_report_conversion(phoneUrl);
-  } else {
-    window.location.href = phoneUrl;
-  }
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'call_now',
+    eventCallback: () => {
+      window.location.href = phoneUrl;
+    },
+    eventTimeout: 1000
+  });
 };
 
 const Navbar = () => {
