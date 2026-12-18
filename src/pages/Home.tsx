@@ -1018,69 +1018,6 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
       </section>
 
       {/* ===== Final booking CTA ===== */}
-      {/* ===== Booking Form ===== */}
-      <section className={${WRAP} py-12}>
-        <div className="mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-white p-6 shadow-lg sm:p-8">
-          <h2 className="text-3xl font-extrabold text-center">
-            Book Your Service
-          </h2>
-          <p className="mt-2 text-center text-gray-600">
-            Fill in your details and book with Sai Garage.
-          </p>
-
-          <form
-            className="mt-8 space-y-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const form = new FormData(e.currentTarget);
-              const name = String(form.get('name') || '');
-              const mobile = String(form.get('mobile') || '');
-              const email = String(form.get('email') || '');
-              const vehicle = String(form.get('vehicle') || '');
-              const service = String(form.get('service') || '');
-
-              const message =
-                Sai Garage Booking Request\n +
-                Name: ${name}\nMobile: ${mobile}\n +
-                Email: ${email}\nVehicle: ${vehicle}\n +
-                Service: ${service}\nPrice: ₹450;
-
-              window.open(
-                https://wa.me/919643473659?text=${encodeURIComponent(message)},
-                '_blank'
-              );
-            }}
-          >
-            <input name="name" required placeholder="Customer Name"
-              className="w-full rounded-xl border p-4" />
-
-            <input name="mobile" required type="tel" placeholder="Mobile Number"
-              className="w-full rounded-xl border p-4" />
-
-            <input name="email" required type="email" placeholder="Email Address"
-              className="w-full rounded-xl border p-4" />
-
-            <input name="vehicle" required placeholder="Vehicle Name (e.g. Honda Activa)"
-              className="w-full rounded-xl border p-4" />
-
-            <div>
-              <h3 className="mb-3 font-bold">Select Your Service — ₹450 each</h3>
-
-              {['Jump Start', 'Servicing', 'Repairing'].map((item) => (
-                <label key={item} className="mb-3 flex items-center gap-3 rounded-xl border p-4">
-                  <input type="radio" name="service" value={item} required />
-                  <span className="font-semibold">{item} — ₹450</span>
-                </label>
-              ))}
-            </div>
-
-            <button type="submit"
-              className="w-full rounded-xl bg-[#E51B12] px-6 py-4 font-bold text-white">
-              Submit Booking
-            </button>
-          </form>
-        </div>
-      </section>
       <section id="contact" className={`scroll-mt-16 ${WRAP} py-16 sm:py-20 lg:py-28`}>
         <div className="relative overflow-hidden rounded-3xl bg-[#111111] px-6 py-14 text-center sm:px-12 sm:py-20">
           <div
@@ -1140,8 +1077,58 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
           </a>
         </address>
       </section>
+{/* ===== Sai Garage Submit Booking Form ===== */}
+<section className={`${WRAP} py-12`}>
+  <div className="mx-auto max-w-3xl rounded-3xl border border-gray-200 bg-white p-6 shadow-lg sm:p-10">
+    <h2 className="text-center text-3xl font-extrabold">Submit Your Booking</h2>
+    <p className="mt-2 text-center text-gray-600">Fill in your details to book a service.</p>
 
+    <form
+      className="mt-8 space-y-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+
+        const message =
+          `New Booking - Sai Garage\n` +
+          `Name: ${data.get('name')}\n` +
+          `Mobile: ${data.get('mobile')}\n` +
+          `Email: ${data.get('email')}\n` +
+          `Vehicle: ${data.get('vehicle')}\n` +
+          `Service: ${data.get('service')}\n` +
+          `Details: ${data.get('details')}`;
+
+        window.open(
+          `${WHATSAPP}?text=${encodeURIComponent(message)}`,
+          '_blank'
+        );
+      }}
+    >
+      <input name="name" required placeholder="Customer Name" className="w-full rounded-xl border p-4" />
+      <input name="mobile" required type="tel" pattern="[0-9]{10}" maxLength={10} placeholder="Mobile Number" className="w-full rounded-xl border p-4" />
+      <input name="email" type="email" placeholder="Email Address" className="w-full rounded-xl border p-4" />
+      <input name="vehicle" required placeholder="Vehicle Name" className="w-full rounded-xl border p-4" />
+
+      <select name="service" required defaultValue="" className="w-full rounded-xl border bg-white p-4">
+        <option value="" disabled>Select Service</option>
+        <option>Jump Start</option>
+        <option>Servicing</option>
+        <option>Repairing</option>
+        <option>Battery Service</option>
+        <option>Engine Repair</option>
+        <option>Other</option>
+      </select>
+
+      <textarea name="details" rows={3} placeholder="Additional Details" className="w-full rounded-xl border p-4" />
+
+      <button type="submit" className="w-full rounded-xl bg-[#E51B12] p-4 font-bold text-white">
+        Submit Booking
+      </button>
+    </form>
+  </div>
+</section>
       {/* ===== Floating Call & WhatsApp buttons ===== */}
+      
       <style>{`
         .sg-root { font-family: Inter, Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: 'cv11', 'ss01'; }
         .sg-root a:focus-visible, .sg-root button:focus-visible { outline: 3px solid #E51B12; outline-offset: 3px; }
