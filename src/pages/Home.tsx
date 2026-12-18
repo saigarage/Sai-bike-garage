@@ -434,7 +434,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
   style={{ animationDelay: '70ms' }}
   className="sg-hero-up mb-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl md:text-6xl xl:text-[4rem]"
 >
-  Sai Garage Doorstep Bike & Scooty Service{" "}
+  Sai Garage Doorstep Bike & Scooter Repair Swrvice Delhi {" "}
   <span className="text-[#E51B12]">Delhi NCR.</span>
 </h1>
 <p style={{ animationDelay: '140ms' }} className="sg-hero-up mb-9 max-w-lg text-base leading-[1.7] text-gray-700 sm:text-lg">
