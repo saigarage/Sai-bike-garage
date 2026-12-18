@@ -409,7 +409,7 @@ function SectionHeading({
 
 const Home = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
+const [bookingSubmitted, setBookingSubmitted] = useState(false);
   /* On refresh, always start from the top (browser would otherwise restore the old scroll position). */
   useLayoutEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
