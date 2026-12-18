@@ -1018,6 +1018,69 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
       </section>
 
       {/* ===== Final booking CTA ===== */}
+      {/* ===== Booking Form ===== */}
+      <section className={${WRAP} py-12}>
+        <div className="mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-white p-6 shadow-lg sm:p-8">
+          <h2 className="text-3xl font-extrabold text-center">
+            Book Your Service
+          </h2>
+          <p className="mt-2 text-center text-gray-600">
+            Fill in your details and book with Sai Garage.
+          </p>
+
+          <form
+            className="mt-8 space-y-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const form = new FormData(e.currentTarget);
+              const name = String(form.get('name') || '');
+              const mobile = String(form.get('mobile') || '');
+              const email = String(form.get('email') || '');
+              const vehicle = String(form.get('vehicle') || '');
+              const service = String(form.get('service') || '');
+
+              const message =
+                Sai Garage Booking Request\n +
+                Name: ${name}\nMobile: ${mobile}\n +
+                Email: ${email}\nVehicle: ${vehicle}\n +
+                Service: ${service}\nPrice: ₹450;
+
+              window.open(
+                https://wa.me/919643473659?text=${encodeURIComponent(message)},
+                '_blank'
+              );
+            }}
+          >
+            <input name="name" required placeholder="Customer Name"
+              className="w-full rounded-xl border p-4" />
+
+            <input name="mobile" required type="tel" placeholder="Mobile Number"
+              className="w-full rounded-xl border p-4" />
+
+            <input name="email" required type="email" placeholder="Email Address"
+              className="w-full rounded-xl border p-4" />
+
+            <input name="vehicle" required placeholder="Vehicle Name (e.g. Honda Activa)"
+              className="w-full rounded-xl border p-4" />
+
+            <div>
+              <h3 className="mb-3 font-bold">Select Your Service — ₹450 each</h3>
+
+              {['Jump Start', 'Servicing', 'Repairing'].map((item) => (
+                <label key={item} className="mb-3 flex items-center gap-3 rounded-xl border p-4">
+                  <input type="radio" name="service" value={item} required />
+                  <span className="font-semibold">{item} — ₹450</span>
+                </label>
+              ))}
+            </div>
+
+            <button type="submit"
+              className="w-full rounded-xl bg-[#E51B12] px-6 py-4 font-bold text-white">
+              Submit Booking
+            </button>
+          </form>
+        </div>
+      </section>
       <section id="contact" className={`scroll-mt-16 ${WRAP} py-16 sm:py-20 lg:py-28`}>
         <div className="relative overflow-hidden rounded-3xl bg-[#111111] px-6 py-14 text-center sm:px-12 sm:py-20">
           <div
