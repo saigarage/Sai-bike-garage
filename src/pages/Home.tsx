@@ -555,7 +555,8 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
                 <Phone className="h-5 w-5" />
                 Call Now
               </a>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}>
+        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })} className={BTN_OUTLINE}>
+  
                 <WhatsAppIcon className="h-5 w-5" />
                 WhatsApp
               </a>
