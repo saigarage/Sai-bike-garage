@@ -70,6 +70,7 @@ const WHATSAPP = 'https://wa.me/919643473659';
 declare global {
   interface Window {
     gtag_report_conversion?: (url: string) => boolean;
+    dataLayer?: Array<Record<string, unknown>>;
   }
 }
 
@@ -445,7 +446,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
                   <Phone className="h-5 w-5" />
                   Call Now
                 </a>
-                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}>
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })} className={BTN_OUTLINE}>
                   <WhatsAppIcon className="h-5 w-5" />
                   WhatsApp
                 </a>
@@ -1045,6 +1046,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
                 href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })}
                 className={`${BTN} bg-white text-[#111111] hover:-translate-y-0.5 hover:bg-gray-100`}
               >
                 <WhatsAppIcon className="h-5 w-5" />
