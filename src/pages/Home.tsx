@@ -528,6 +528,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
                     href={WHATSAPP}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })}
                     className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-bold text-white transition duration-200 hover:bg-[#E51B12] sm:mt-auto"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
@@ -640,6 +641,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
                     href={WHATSAPP}
                     target="_blank"
                     rel="noopener noreferrer"
+                   onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })} 
                     className="mt-5 inline-flex items-center gap-2 self-start text-sm font-bold text-[#111111] underline decoration-[#E51B12] decoration-2 underline-offset-4 transition-colors hover:text-[#E51B12]"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
@@ -690,6 +692,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
                       href={WHATSAPP}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })}
                       className={`mt-6 flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold transition duration-200 ${
                         p.featured
                           ? 'bg-[#111111] text-white hover:bg-[#E51B12]'
@@ -800,6 +803,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })}
               className="flex flex-col justify-center rounded-2xl bg-[#E51B12] p-5 text-white transition duration-200 hover:bg-[#c4150d]"
             >
               <span className="flex items-center gap-2 font-extrabold">
@@ -1178,6 +1182,7 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
           href={WHATSAPP}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => window.dataLayer?.push({ event: 'whatsapp_click' })}
           aria-label="Chat with Sai Garage on WhatsApp"
           className="sg-float-btn sg-delay pointer-events-auto flex h-12 w-12 items-center sm:h-14 sm:w-14 justify-center rounded-full bg-green-500 text-white shadow-lg"
         >
