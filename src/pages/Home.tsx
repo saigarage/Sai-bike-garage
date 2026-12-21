@@ -487,6 +487,21 @@ const [bookingSubmitted, setBookingSubmitted] = useState(false);
       {/* ===== Vehicles We Repair ===== */}
       <section className={`bg-[#F5F4F2] ${SECTION}`}>
         <div className={WRAP}>
+         <div className="mb-8 flex justify-center">
+  <div className="inline-flex items-center gap-3 rounded-2xl border border-[#E51B12]/20 bg-white px-6 py-4 shadow-lg shadow-black/5">
+    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E51B12] text-2xl text-white">
+      ★
+    </span>
+    <div className="text-left">
+      <p className="text-2xl font-extrabold leading-none text-[#E51B12]">
+        1,00,000+
+      </p>
+      <p className="mt-1 text-sm font-semibold text-gray-800">
+        Happy Customers
+      </p>
+    </div>
+  </div>
+</div> 
           <SectionHeading
             label="What we service"
             title="Vehicles We Repair"
